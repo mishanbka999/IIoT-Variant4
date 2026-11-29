@@ -1,0 +1,34 @@
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: iiot-mosquitto
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8883:8883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/tls:/mosquitto/tls:ro
+      - ./mosquitto/data:/mosquitto/data
+      - mosquitto_auth:/mosquitto/auth
+
+  openhab:
+    image: openhab/openhab:5.0.0
+    container_name: iiot-openhab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - USER_ID=9001
+      - GROUP_ID=9001
+      - EXTRA_JAVA_OPTS=-Duser.timezone=Europe/Kyiv -Djavax.net.ssl.trustStore=/openhab/conf/cacerts -Djavax.net.ssl.trustStorePassword=changeit
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - ./openhab/userdata:/openhab/userdata
+      - openhab_addons:/openhab/addons
+    depends_on:
+      - mosquitto
+
+volumes:
+  openhab_addons:
+  mosquitto_auth:

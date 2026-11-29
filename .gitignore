@@ -1,0 +1,36 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+mosquitto/config/passwordfile
+mosquitto/certs/*.key
+mosquitto/certs/*.srl
+mosquitto/certs/*.csr
+
+# Python
+__pycache__/
+*.py[cod]
+
+mosquitto/tls/*.key
+
+docker-compose.yml.bak
+
+mosquitto/data/
+mosquitto/config/*.bak
+
+openhab/userdata/
+
+*_backup.py
+*_before_*.py
+*_before_*.json
+simulator/parts_counter.json
+# Additional security and runtime files
+*.key
+*.p12
+*.pfx
+**/passwordfile
+Report/*.log
+*.bak
+# Unused default openHAB sounds
+openhab/conf/sounds/
+simulator/parts_counter.tmp

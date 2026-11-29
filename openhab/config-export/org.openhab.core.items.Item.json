@@ -1,0 +1,175 @@
+﻿{
+    "Emergency_Reset_Request":  {
+                                    "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                                    "value":  {
+                                                  "groupNames":  [
+
+                                                                 ],
+                                                  "itemType":  "Switch",
+                                                  "tags":  [
+
+                                                           ],
+                                                  "label":  "Emergency Reset Request (Simulation)",
+                                                  "category":  ""
+                                              }
+                                },
+    "Emergency_Stop":  {
+                           "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                           "value":  {
+                                         "groupNames":  [
+
+                                                        ],
+                                         "itemType":  "Switch",
+                                         "tags":  [
+
+                                                  ],
+                                         "label":  "Emergency Stop (Simulation)",
+                                         "category":  "alarm"
+                                     }
+                       },
+    "Machine_Availability":  {
+                                 "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                                 "value":  {
+                                               "groupNames":  [
+
+                                                              ],
+                                               "itemType":  "Number",
+                                               "tags":  [
+                                                            "Point"
+                                                        ],
+                                               "label":  "Availability"
+                                           }
+                             },
+    "Machine_Downtime":  {
+                             "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                             "value":  {
+                                           "groupNames":  [
+
+                                                          ],
+                                           "itemType":  "Number:Time",
+                                           "tags":  [
+
+                                                    ],
+                                           "label":  "Machine Downtime"
+                                       }
+                         },
+    "Machine_OEE":  {
+                        "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                        "value":  {
+                                      "groupNames":  [
+
+                                                     ],
+                                      "itemType":  "Number",
+                                      "tags":  [
+                                                   "Point"
+                                               ],
+                                      "label":  "OEE"
+                                  }
+                    },
+    "Machine_Performance":  {
+                                "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                                "value":  {
+                                              "groupNames":  [
+
+                                                             ],
+                                              "itemType":  "Number",
+                                              "tags":  [
+                                                           "Point"
+                                                       ],
+                                              "label":  "Performance"
+                                          }
+                            },
+    "Machine_Quality":  {
+                            "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                            "value":  {
+                                          "groupNames":  [
+
+                                                         ],
+                                          "itemType":  "Number",
+                                          "tags":  [
+                                                       "Point"
+                                                   ],
+                                          "label":  "Quality"
+                                      }
+                        },
+    "Machine_Status":  {
+                           "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                           "value":  {
+                                         "groupNames":  [
+
+                                                        ],
+                                         "itemType":  "String",
+                                         "tags":  [
+                                                      "Point"
+                                                  ],
+                                         "label":  "Machine Status"
+                                     }
+                       },
+    "Motor_Current":  {
+                          "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                          "value":  {
+                                        "groupNames":  [
+
+                                                       ],
+                                        "itemType":  "Number:ElectricCurrent",
+                                        "tags":  [
+                                                     "Point"
+                                                 ],
+                                        "label":  "Motor Current",
+                                        "category":  ""
+                                    }
+                      },
+    "Parts_Count":  {
+                        "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                        "value":  {
+                                      "groupNames":  [
+
+                                                     ],
+                                      "itemType":  "Number",
+                                      "tags":  [
+                                                   "Point"
+                                               ],
+                                      "label":  "Produced Parts"
+                                  }
+                    },
+    "Temperature":  {
+                        "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                        "value":  {
+                                      "groupNames":  [
+
+                                                     ],
+                                      "itemType":  "Number:Temperature",
+                                      "tags":  [
+                                                   "Point"
+                                               ],
+                                      "label":  "Bearing Temperature"
+                                  }
+                    },
+    "Vibration":  {
+                      "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                      "value":  {
+                                    "groupNames":  [
+
+                                                   ],
+                                    "itemType":  "Number:Speed",
+                                    "tags":  [
+                                                 "Point"
+                                             ],
+                                    "label":  "Vibration"
+                                }
+                  },
+    "Machine_Control":  {
+                            "class":  "org.openhab.core.items.ManagedItemProvider$PersistedItem",
+                            "value":  {
+                                          "groupNames":  [
+
+                                                         ],
+                                          "itemType":  "String",
+                                          "tags":  [
+
+                                                   ],
+                                          "label":  "Machine Control Command",
+                                          "category":  ""
+                                      }
+                        }
+}

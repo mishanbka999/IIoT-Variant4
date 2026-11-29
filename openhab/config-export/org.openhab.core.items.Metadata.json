@@ -1,0 +1,108 @@
+{
+  "stateDescription:Machine_Downtime": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "stateDescription",
+          "Machine_Downtime"
+        ],
+        "uid": "stateDescription:Machine_Downtime"
+      },
+      "value": " ",
+      "configuration": {
+        "pattern": "%.0f %unit%"
+      }
+    }
+  },
+  "stateDescription:Motor_Current": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "stateDescription",
+          "Motor_Current"
+        ],
+        "uid": "stateDescription:Motor_Current"
+      },
+      "value": " ",
+      "configuration": {
+        "pattern": "%.2f %unit%"
+      }
+    }
+  },
+  "stateDescription:Temperature": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "stateDescription",
+          "Temperature"
+        ],
+        "uid": "stateDescription:Temperature"
+      },
+      "value": " ",
+      "configuration": {
+        "pattern": "%.1f °C"
+      }
+    }
+  },
+  "stateDescription:Vibration": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "stateDescription",
+          "Vibration"
+        ],
+        "uid": "stateDescription:Vibration"
+      },
+      "value": " ",
+      "configuration": {
+        "pattern": "%.2f %unit%"
+      }
+    }
+  },
+  "unit:Motor_Current": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "unit",
+          "Motor_Current"
+        ],
+        "uid": "unit:Motor_Current"
+      },
+      "value": "A",
+      "configuration": {}
+    }
+  },
+  "unit:Temperature": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "unit",
+          "Temperature"
+        ],
+        "uid": "unit:Temperature"
+      },
+      "value": "°C",
+      "configuration": {}
+    }
+  },
+  "unit:Vibration": {
+    "class": "org.openhab.core.items.Metadata",
+    "value": {
+      "key": {
+        "segments": [
+          "unit",
+          "Vibration"
+        ],
+        "uid": "unit:Vibration"
+      },
+      "value": "mm/s",
+      "configuration": {}
+    }
+  }
+}

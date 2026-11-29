@@ -1,0 +1,419 @@
+{
+  "iiot_machine_dashboard": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "iiot_machine_dashboard",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Nov 21, 2026, 6:53:37 PM",
+      "component": "oh-layout-page",
+      "config": {
+        "label": "IIoT Machine Dashboard"
+      },
+      "slots": {
+        "canvas": [],
+        "default": [
+          {
+            "component": "oh-block",
+            "config": {},
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-cells",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "header": "Vibration",
+                          "item": "Vibration",
+                          "title": "Vibration"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "header": "Bearing Temperature",
+                          "item": "Temperature",
+                          "title": "Bearing Temperature"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "header": "Motor Current",
+                          "item": "Motor_Current",
+                          "title": "Motor Current"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "header": "Produced Parts",
+                          "item": "Parts_Count",
+                          "title": "Produced Parts"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "header": "Machine Status",
+                          "item": "Machine_Status",
+                          "title": "Machine Status"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "item": "Machine_Downtime",
+                          "subtitle": "Total downtime",
+                          "title": "Machine_Downtime"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "item": "Machine_Availability",
+                          "label": "\u003ditems.Machine_Availability.state \u003d\u003d\u003d \"NULL\" || items.Machine_Availability.state \u003d\u003d\u003d \"UNDEF\" ? \"—\" : Number(items.Machine_Availability.state).toFixed(2) + \" %\"",
+                          "title": "Availability"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "item": "Machine_Performance",
+                          "label": "\u003ditems.Machine_Performance.state \u003d\u003d\u003d \"NULL\" || items.Machine_Performance.state \u003d\u003d\u003d \"UNDEF\" ? \"—\" : Number(items.Machine_Performance.state).toFixed(2) + \" %\"",
+                          "subtitle": "Production efficiency",
+                          "title": "Performance"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "item": "Machine_Quality",
+                          "label": "\u003ditems.Machine_Quality.state \u003d\u003d\u003d \"NULL\" || items.Machine_Quality.state \u003d\u003d\u003d \"UNDEF\" ? \"—\" : Number(items.Machine_Quality.state).toFixed(2) + \" %\"",
+                          "subtitle": "Product quality",
+                          "title": "Quality"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "item": "Machine_OEE",
+                          "label": "\u003ditems.Machine_OEE.state \u003d\u003d\u003d \"NULL\" || items.Machine_OEE.state \u003d\u003d\u003d \"UNDEF\" ? \"—\" : Number(items.Machine_OEE.state).toFixed(2) + \" %\"",
+                          "subtitle": "Overall efficiency",
+                          "title": "OEE"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "grid": [],
+        "masonry": []
+      }
+    }
+  },
+  "iiot_temperature_chart": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "iiot_temperature_chart",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Nov 14, 2026, 7:26:19 PM",
+      "component": "oh-chart-page",
+      "config": {
+        "label": "Temperature History",
+        "period": "h"
+      },
+      "slots": {
+        "grid": [
+          {
+            "component": "oh-chart-grid",
+            "config": {}
+          }
+        ],
+        "series": [
+          {
+            "component": "oh-time-series",
+            "config": {
+              "gridIndex": 0.0,
+              "item": "Temperature",
+              "name": "Bearing Temperature",
+              "service": "rrd4j",
+              "type": "line",
+              "xAxisIndex": 0.0,
+              "yAxisIndex": 0.0
+            }
+          }
+        ],
+        "xAxis": [
+          {
+            "component": "oh-time-axis",
+            "config": {
+              "gridIndex": 0.0
+            }
+          }
+        ],
+        "yAxis": [
+          {
+            "component": "oh-value-axis",
+            "config": {
+              "gridIndex": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "iiot_vibration_chart": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "iiot_vibration_chart",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Nov 14, 2026, 7:20:09 PM",
+      "component": "oh-chart-page",
+      "config": {
+        "label": "Vibration History",
+        "period": "h"
+      },
+      "slots": {
+        "grid": [
+          {
+            "component": "oh-chart-grid",
+            "config": {}
+          }
+        ],
+        "series": [
+          {
+            "component": "oh-time-series",
+            "config": {
+              "gridIndex": 0.0,
+              "item": "Vibration",
+              "name": "Vibration",
+              "service": "rrd4j",
+              "type": "line",
+              "xAxisIndex": 0.0,
+              "yAxisIndex": 0.0
+            }
+          }
+        ],
+        "xAxis": [
+          {
+            "component": "oh-time-axis",
+            "config": {
+              "gridIndex": 0.0
+            }
+          }
+        ],
+        "yAxis": [
+          {
+            "component": "oh-value-axis",
+            "config": {
+              "gridIndex": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "overview": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "overview",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Nov 21, 2026, 7:06:49 PM",
+      "component": "oh-layout-page",
+      "config": {
+        "label": "Overview"
+      },
+      "slots": {
+        "default": [
+          {
+            "component": "oh-block",
+            "config": {},
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-row",
+                  "config": {},
+                  "slots": {
+                    "default": []
+                  }
+                },
+                {
+                  "component": "oh-grid-cells",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Machine_Downtime"
+                          ],
+                          "expandable": false,
+                          "item": "Machine_Downtime",
+                          "stateAsHeader": true,
+                          "title": "Machine Downtime",
+                          "trendItem": "Machine_Downtime"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Temperature"
+                          ],
+                          "expandable": false,
+                          "item": "Temperature",
+                          "stateAsHeader": true,
+                          "title": "Bearing Temperature",
+                          "trendItem": "Temperature"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Vibration"
+                          ],
+                          "expandable": false,
+                          "item": "Vibration",
+                          "stateAsHeader": true,
+                          "title": "Vibration",
+                          "trendItem": "Vibration"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Motor_Current"
+                          ],
+                          "expandable": false,
+                          "item": "Motor_Current",
+                          "stateAsHeader": true,
+                          "title": "Motor Current",
+                          "trendItem": "Motor_Current"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Parts_Count"
+                          ],
+                          "expandable": false,
+                          "item": "Parts_Count",
+                          "stateAsHeader": true,
+                          "title": "Produced Parts",
+                          "trendItem": "Parts_Count"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "expandable": false,
+                          "item": "Machine_Status",
+                          "stateAsHeader": true,
+                          "title": "Machine Status"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Machine_Availability"
+                          ],
+                          "expandable": false,
+                          "item": "Machine_Availability",
+                          "stateAsHeader": true,
+                          "title": "Availability",
+                          "trendItem": "Machine_Availability"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Machine_Performance"
+                          ],
+                          "expandable": false,
+                          "item": "Machine_Performance",
+                          "stateAsHeader": true,
+                          "title": "Performance",
+                          "trendItem": "Machine_Performance"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Machine_Quality"
+                          ],
+                          "expandable": false,
+                          "item": "Machine_Quality",
+                          "stateAsHeader": true,
+                          "title": "Quality",
+                          "trendItem": "Machine_Quality"
+                        }
+                      },
+                      {
+                        "component": "oh-label-cell",
+                        "config": {
+                          "action": "analyzer",
+                          "actionAnalyzerItems": [
+                            "Machine_OEE"
+                          ],
+                          "expandable": false,
+                          "item": "Machine_OEE",
+                          "stateAsHeader": true,
+                          "title": "OEE",
+                          "trendItem": "Machine_OEE"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "component": "oh-grid-cells",
+                  "config": {},
+                  "slots": {
+                    "default": []
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "Machine_Availability -\u003e mqtt:topic:iiot_broker:iiot_machine:availability": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "availability"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:availability"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_Availability"
+    }
+  },
+  "Machine_Control -\u003e mqtt:topic:iiot_broker:iiot_machine:machine_control": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "machine_control"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:machine_control"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_Control"
+    }
+  },
+  "Machine_OEE -\u003e mqtt:topic:iiot_broker:iiot_machine:oee": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "oee"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:oee"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_OEE"
+    }
+  },
+  "Machine_Performance -\u003e mqtt:topic:iiot_broker:iiot_machine:performance": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "performance"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:performance"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_Performance"
+    }
+  },
+  "Machine_Quality -\u003e mqtt:topic:iiot_broker:iiot_machine:quality": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "quality"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:quality"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_Quality"
+    }
+  },
+  "Machine_Status -\u003e mqtt:topic:iiot_broker:iiot_machine:machine_status": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "machine_status"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:machine_status"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Machine_Status"
+    }
+  },
+  "Motor_Current -\u003e mqtt:topic:iiot_broker:iiot_machine:motor_current": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "motor_current"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:motor_current"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Motor_Current"
+    }
+  },
+  "Parts_Count -\u003e mqtt:topic:iiot_broker:iiot_machine:parts_count": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "parts_count"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:parts_count"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Parts_Count"
+    }
+  },
+  "Temperature -\u003e mqtt:topic:iiot_broker:iiot_machine:temperature": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "temperature"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:temperature"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Temperature"
+    }
+  },
+  "Vibration -\u003e mqtt:topic:iiot_broker:iiot_machine:vibration": {
+    "class": "org.openhab.core.thing.link.ItemChannelLink",
+    "value": {
+      "channelUID": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "iiot_broker",
+          "iiot_machine",
+          "vibration"
+        ],
+        "uid": "mqtt:topic:iiot_broker:iiot_machine:vibration"
+      },
+      "configuration": {
+        "properties": {}
+      },
+      "itemName": "Vibration"
+    }
+  }
+}

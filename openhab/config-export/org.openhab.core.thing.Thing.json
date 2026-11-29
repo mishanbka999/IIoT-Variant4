@@ -1,0 +1,267 @@
+﻿{
+    "mqtt:broker:iiot_broker":  {
+                                    "class":  "org.openhab.core.thing.internal.ThingStorageEntity",
+                                    "value":  {
+                                                  "isBridge":  true,
+                                                  "channels":  [
+
+                                                               ],
+                                                  "label":  "IIoT Mosquitto Broker",
+                                                  "configuration":  {
+                                                                        "birthRetain":  true,
+                                                                        "certificate":  "SHA-256:BBB21162D7A53A4D107535F8795D4843C496EAB488CA6C33DDB9433349A50ECE",
+                                                                        "certificatepin":  true,
+                                                                        "clientID":  "openhab-iiot",
+                                                                        "enableDiscovery":  true,
+                                                                        "host":  "mosquitto",
+                                                                        "hostnameValidated":  true,
+                                                                        "keepAlive":  60,
+                                                                        "lwtQos":  0,
+                                                                        "lwtRetain":  true,
+                                                                        "mqttVersion":  "V3",
+                                                                        "password":  "REPLACE_WITH_MQTT_PASSWORD",
+                                                                        "port":  8883,
+                                                                        "protocol":  "TCP",
+                                                                        "publickey":  "SHA-256:8260D87BCACF94B827C39A19363E62884179EEFB1CDA9D739065700D5DC23EC0",
+                                                                        "publickeypin":  true,
+                                                                        "qos":  0,
+                                                                        "reconnectTime":  60000,
+                                                                        "secure":  true,
+                                                                        "shutdownRetain":  true,
+                                                                        "username":  "iiot_openhab"
+                                                                    },
+                                                  "properties":  {
+
+                                                                 },
+                                                  "UID":  "mqtt:broker:iiot_broker",
+                                                  "thingTypeUID":  "mqtt:broker"
+                                              }
+                                },
+    "mqtt:topic:iiot_broker:iiot_machine":  {
+                                                "class":  "org.openhab.core.thing.internal.ThingStorageEntity",
+                                                "value":  {
+                                                              "isBridge":  false,
+                                                              "channels":  [
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:vibration",
+                                                                                   "id":  "vibration",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number:Speed",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Vibration",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.vibration"
+                                                                                                                                   ],
+                                                                                                         "unit":  "mm/s"
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:temperature",
+                                                                                   "id":  "temperature",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number:Temperature",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Temperature",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.temperature"
+                                                                                                                                   ],
+                                                                                                         "unit":  "В°C"
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:motor_current",
+                                                                                   "id":  "motor_current",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Motor Current",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.current"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:parts_count",
+                                                                                   "id":  "parts_count",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Parts Count",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.parts_count"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:machine_status",
+                                                                                   "id":  "machine_status",
+                                                                                   "channelTypeUID":  "mqtt:string",
+                                                                                   "itemType":  "String",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Machine Status",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.status"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:availability",
+                                                                                   "id":  "availability",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Availability",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.availability"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:performance",
+                                                                                   "id":  "performance",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Performance",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.performance"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:quality",
+                                                                                   "id":  "quality",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Quality",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.quality"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:oee",
+                                                                                   "id":  "oee",
+                                                                                   "channelTypeUID":  "mqtt:number",
+                                                                                   "itemType":  "Number",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "OEE",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "stateTopic":  "iiot/machine/telemetry",
+                                                                                                         "transformationPattern":  [
+                                                                                                                                       "JSONPATH:$.oee"
+                                                                                                                                   ]
+                                                                                                     }
+                                                                               },
+                                                                               {
+                                                                                   "uid":  "mqtt:topic:iiot_broker:iiot_machine:machine_control",
+                                                                                   "id":  "machine_control",
+                                                                                   "channelTypeUID":  "mqtt:string",
+                                                                                   "itemType":  "String",
+                                                                                   "kind":  "STATE",
+                                                                                   "label":  "Machine Control",
+                                                                                   "description":  "",
+                                                                                   "defaultTags":  [
+
+                                                                                                   ],
+                                                                                   "properties":  {
+
+                                                                                                  },
+                                                                                   "configuration":  {
+                                                                                                         "commandTopic":  "iiot/machine/control/set"
+                                                                                                     }
+                                                                               }
+                                                                           ],
+                                                              "label":  "IIoT Machine Monitor",
+                                                              "bridgeUID":  "mqtt:broker:iiot_broker",
+                                                              "configuration":  {
+
+                                                                                },
+                                                              "properties":  {
+
+                                                                             },
+                                                              "UID":  "mqtt:topic:iiot_broker:iiot_machine",
+                                                              "thingTypeUID":  "mqtt:topic"
+                                                          }
+                                            }
+}

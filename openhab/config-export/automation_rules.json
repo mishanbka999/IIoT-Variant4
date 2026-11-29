@@ -1,0 +1,173 @@
+{
+  "iiot_downtime_counter": {
+    "class": "org.openhab.core.automation.dto.RuleDTO",
+    "value": {
+      "triggers": [
+        {
+          "id": "1",
+          "configuration": {
+            "itemName": "Machine_Status"
+          },
+          "type": "core.ItemStateChangeTrigger"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "inputs": {},
+          "id": "2",
+          "configuration": {
+            "script": "(() \u003d\u003e {\n  var status \u003d items.getItem(\"Machine_Status\").state.toString();\n  var downtime \u003d items.getItem(\"Machine_Downtime\");\n\n  var now \u003d Date.now();\n  var cacheKey \u003d \"iiot_downtime_start\";\n  var started \u003d cache.private.get(cacheKey);\n\n  if (status \u003d\u003d\u003d \"IDLE\" || status \u003d\u003d\u003d \"FAULT\") {\n    if (started \u003d\u003d\u003d null || started \u003d\u003d\u003d undefined) {\n      cache.private.put(cacheKey, now);\n      console.info(\n        \"IIoT DOWNTIME: Started. Status: \" + status\n      );\n    }\n    return;\n  }\n\n  if (status \u003d\u003d\u003d \"RUN\" \u0026\u0026\n      started !\u003d\u003d null \u0026\u0026\n      started !\u003d\u003d undefined) {\n\n    var seconds \u003d (now - Number(started)) / 1000;\n\n    if (!Number.isFinite(seconds) || seconds \u003c 0) {\n      console.warn(\"IIoT DOWNTIME: Invalid duration\");\n      cache.private.remove(cacheKey);\n      return;\n    }\n\n    var current \u003d downtime.numericState;\n\n    if (!Number.isFinite(current)) {\n      current \u003d 0;\n    }\n\n    var total \u003d current + seconds;\n\n    downtime.postUpdate(total + \" s\");\n\n    cache.private.remove(cacheKey);\n\n    console.info(\n      \"IIoT DOWNTIME: Added \" +\n      seconds.toFixed(2) +\n      \" seconds. Total: \" +\n      total.toFixed(2) +\n      \" seconds.\"\n    );\n  }\n})();\n",
+            "type": "application/javascript"
+          },
+          "type": "script.ScriptAction"
+        }
+      ],
+      "configuration": {},
+      "configDescriptions": [],
+      "templateState": "no-template",
+      "uid": "iiot_downtime_counter",
+      "name": "IIoT - Downtime Counter",
+      "tags": [],
+      "visibility": "VISIBLE",
+      "description": "Tracks downtime during IDLE and FAULT states"
+    }
+  },
+  "iiot_emergency_reset": {
+    "class": "org.openhab.core.automation.dto.RuleDTO",
+    "value": {
+      "triggers": [
+        {
+          "id": "1",
+          "configuration": {
+            "command": "ON",
+            "itemName": "Emergency_Reset_Request"
+          },
+          "type": "core.ItemCommandTrigger"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "inputs": {},
+          "id": "2",
+          "configuration": {
+            "script": "(() \u003d\u003e {\n  const reset \u003d items.getItem(\"Emergency_Reset_Request\");\n  const stop \u003d items.getItem(\"Emergency_Stop\");\n\n  const raw \u003d items.getItem(\"Vibration\").state.toString();\n  const vibration \u003d parseFloat(raw);\n\n  // Reset is forbidden if the sensor value is invalid.\n  if (!Number.isFinite(vibration)) {\n    console.warn(\"IIoT RESET DENIED: Invalid vibration value: \" + raw);\n    reset.postUpdate(\"OFF\");\n    return;\n  }\n\n  // Reset is allowed only below the critical threshold.\n  if (vibration \u003e\u003d 7) {\n    console.warn(\n      \"IIoT RESET DENIED: Vibration is \" +\n      vibration +\n      \" mm/s.\"\n    );\n    reset.postUpdate(\"OFF\");\n    return;\n  }\n\n  // Reset the simulated emergency stop.\n  if (stop.state.toString() \u003d\u003d\u003d \"ON\") {\n    stop.sendCommand(\"OFF\");\n\n    console.info(\n      \"IIoT RESET SUCCESS: Simulated emergency stop reset. \" +\n      \"Vibration: \" + vibration + \" mm/s.\"\n    );\n  }\n\n  // Return the reset request switch to OFF.\n  reset.postUpdate(\"OFF\");\n})();\n",
+            "type": "application/javascript"
+          },
+          "type": "script.ScriptAction"
+        }
+      ],
+      "configuration": {},
+      "configDescriptions": [],
+      "templateState": "no-template",
+      "uid": "iiot_emergency_reset",
+      "name": "IIoT Emergency Reset",
+      "tags": [],
+      "visibility": "VISIBLE",
+      "description": "Controlled reset of simulated emergency stop when vibration is safe"
+    }
+  },
+  "iiot_temperature_rise": {
+    "class": "org.openhab.core.automation.dto.RuleDTO",
+    "value": {
+      "triggers": [
+        {
+          "id": "1",
+          "configuration": {
+            "itemName": "Temperature"
+          },
+          "type": "core.ItemStateUpdateTrigger"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "inputs": {},
+          "id": "2",
+          "configuration": {
+            "script": "\n(() \u003d\u003e {\n  // Current temperature\n  const current \u003d items.getItem(\"Temperature\");\n  const now \u003d current.numericState;\n\n  if (!Number.isFinite(now)) {\n    return;\n  }\n\n  // Temperature 10 minutes ago\n  const previous \u003d current.persistence.persistedState(\n    time.ZonedDateTime.now().minusMinutes(10),\n    \"rrd4j\"\n  );\n\n  if (previous \u003d\u003d\u003d null || previous \u003d\u003d\u003d undefined) {\n    return;\n  }\n\n  const oldTemp \u003d parseFloat(previous.state.toString());\n\n  if (!Number.isFinite(oldTemp)) {\n    return;\n  }\n\n  const rise \u003d now - oldTemp;\n\n  // Threshold: 5 degrees Celsius\n  if (rise \u003c 5) {\n    return;\n  }\n\n  // Minimum interval between warnings: 5 minutes\n  const cooldownMs \u003d 5 * 60 * 1000;\n  const nowMs \u003d Date.now();\n\n  const lastWarning \u003d cache.private.get(\n    \"temperature_last_warning\"\n  );\n\n  if (\n    lastWarning !\u003d\u003d null \u0026\u0026\n    lastWarning !\u003d\u003d undefined \u0026\u0026\n    nowMs - Number(lastWarning) \u003c cooldownMs\n  ) {\n    return;\n  }\n\n  // Remember the warning time\n  cache.private.put(\n    \"temperature_last_warning\",\n    nowMs\n  );\n\n  console.warn(\n    \"IIoT TEMPERATURE WARNING: Temperature increased by \" +\n    rise.toFixed(2) +\n    \" C within 10 minutes. Check bearing lubrication.\"\n  );\n})();\n",
+            "type": "application/javascript"
+          },
+          "type": "script.ScriptAction"
+        }
+      ],
+      "configuration": {},
+      "configDescriptions": [],
+      "templateState": "no-template",
+      "uid": "iiot_temperature_rise",
+      "name": "IIoT - Temperature Rise",
+      "tags": [],
+      "visibility": "VISIBLE",
+      "description": "Detects a temperature increase of 5 C within 10 minutes"
+    }
+  },
+  "iiot_vibration_critical": {
+    "class": "org.openhab.core.automation.dto.RuleDTO",
+    "value": {
+      "triggers": [
+        {
+          "id": "1",
+          "configuration": {
+            "itemName": "Vibration"
+          },
+          "type": "core.ItemStateUpdateTrigger"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "inputs": {},
+          "id": "2",
+          "configuration": {
+            "script": "(() \u003d\u003e {\n  const raw \u003d items.getItem(\"Vibration\").state.toString();\n  const vibration \u003d parseFloat(raw);\n\n  if (Number.isNaN(vibration)) {\n    console.warn(\"IIoT: Invalid vibration value: \" + raw);\n    return;\n  }\n\n  if (vibration \u003e 7) {\n    const stop \u003d items.getItem(\"Emergency_Stop\");\n\n    if (stop.state.toString() !\u003d\u003d \"ON\") {\n      stop.sendCommand(\"ON\");\n      console.error(\n        \"IIoT CRITICAL: Vibration \" +\n        vibration +\n        \" mm/s. SIMULATED emergency stop activated.\"\n      );\n    }\n  }\n})();\n",
+            "type": "application/javascript"
+          },
+          "type": "script.ScriptAction"
+        }
+      ],
+      "configuration": {},
+      "configDescriptions": [],
+      "templateState": "no-template",
+      "uid": "iiot_vibration_critical",
+      "name": "IIoT - Critical Vibration",
+      "tags": [],
+      "visibility": "VISIBLE",
+      "description": "Simulated emergency stop when vibration exceeds 7 mm/s"
+    }
+  },
+  "iiot_vibration_warning": {
+    "class": "org.openhab.core.automation.dto.RuleDTO",
+    "value": {
+      "triggers": [
+        {
+          "id": "1",
+          "configuration": {
+            "itemName": "Vibration"
+          },
+          "type": "core.ItemStateUpdateTrigger"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "inputs": {},
+          "id": "2",
+          "configuration": {
+            "script": "(() \u003d\u003e {\n  var value \u003d items.getItem(\"Vibration\").state.toString();\n  var vibration \u003d parseFloat(value);\n\n  if (Number.isNaN(vibration)) {\n    console.warn(\"IIoT: Invalid vibration value: \" + value);\n    return;\n  }\n\n  if (vibration \u003e 4.5) {\n    console.warn(\n      \"IIoT WARNING: High vibration: \" +\n      vibration + \" mm/s\"\n    );\n  }\n})();\n",
+            "type": "application/javascript"
+          },
+          "type": "script.ScriptAction"
+        }
+      ],
+      "configuration": {},
+      "configDescriptions": [],
+      "templateState": "no-template",
+      "uid": "iiot_vibration_warning",
+      "name": "IIoT - Vibration Warning",
+      "tags": [],
+      "visibility": "VISIBLE",
+      "description": "Warning when machine vibration exceeds 4.5 mm/s"
+    }
+  }
+}

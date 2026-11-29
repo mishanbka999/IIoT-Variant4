@@ -1,0 +1,11 @@
+user iiot_gateway
+topic write iiot/machine/telemetry
+topic read iiot/machine/control/set
+topic write iiot/machine/gateway/status
+
+user iiot_openhab
+topic read iiot/machine/telemetry
+topic write iiot/machine/+/set
+
+user iiot_admin
+topic readwrite #
